@@ -1,0 +1,68 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 ArialMT;}
+{\colortbl;\red255\green255\blue255;\red26\green26\blue26;\red255\green255\blue255;\red16\green60\blue192;
+}
+{\*\expandedcolortbl;;\cssrgb\c13333\c13333\c13333;\cssrgb\c100000\c100000\c100000;\cssrgb\c6667\c33333\c80000;
+}
+\margl1440\margr1440\vieww28600\viewh17440\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs36 \cf2 \cb3 \expnd0\expndtw0\kerning0
+Script Logic\
+\
+First, I used bin bash to tell the system what language to read and run the script in. \
+Next,I used apache to so theEC2 instance could run the HTTP request and show it automatically once launched. \
+Then, I customized the color of the text to teal, with an image of Bahrain. \
+Lastly, I input the about me, a project description, and contact section.
+\fs26  \
+\
+\
+\
+#!/bin/bash\cb1 \
+\
+\cb3 # 1) Update the instance and install Apache\cb1 \
+\cb3 yum update -y\cb1 \
+\cb3 yum install httpd -y\cb1 \
+\
+\cb3 # 2) Start Apache now and on every reboot\cb1 \
+\cb3 systemctl start httpd\cb1 \
+\cb3 systemctl enable httpd\cb1 \
+\
+\cb3 # 3) Create a simple HTML page (multi-line)\cb1 \
+\cb3 cat <<EOF > /var/www/html/index.html\cb1 \
+\cb3 <!DOCTYPE html>\cb1 \
+\cb3 <html>\cb1 \
+\cb3 <head>\cb1 \
+\cb3 <title>Angel's EC2</title>\cb1 \
+\cb3 <style>\cb1 \
+\cb3 body \{ background-color: #1e1e2f; color: teal \}\cb1 \
+\cb3 </style>\cb1 \
+\cb3 </head>\cb1 \
+\cb3 <body>\cb1 \
+\
+\cb3 <h1>Angel</h1>\cb1 \
+\
+\cb3 <p>Cloud is life, and life is cloud.</p>\cb1 \
+\
+\cb3 <!-- Embedded image (hosted on the internet) -->\cb1 \
+\cb3 <img src="{\field{\*\fldinst{HYPERLINK "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"}}{\fldrslt \cf4 \ul \ulc4 https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/33/fb/89/bahrain.jpg?w=1200&h=700&s=1&cx=2368&cy=517&chk=v1_427c23761d46f39623e8}}" alt=\'93Bahrain>\cb1 \
+\
+\cb3 <section>\cb1 \
+\cb3 <h2>About Me</h2>\cb1 \
+\cb3 <p>I\'92m in the U.S. Navy, currently in redacted and I love it here! This class has been a challenge but I like it.</p>\cb1 \
+\cb3 </section>\cb1 \
+\
+\cb3 <section>\cb1 \
+\cb3 <h2>Project Description</h2>\cb1 \
+\cb3 <p>This project is to show that students pocess the fundamentals of general cloud computing.</p>\cb1 \
+\cb3 </section>\cb1 \
+\
+\cb3 <section>\cb1 \
+\cb3 <h2>Contact</h2>\cb1 \
+\cb3 <p>Email: {\field{\*\fldinst{HYPERLINK "mailto:example@email.com"}}{\fldrslt \cf4 \ul \ulc4 a}}\cf4 \ul \ulc4 ngeldross55@gmail.com\cf2 \ulnone </p>\cb1 \
+\cb3 </section>\cb1 \
+\
+\cb3 </body>\cb1 \
+\cb3 </html>\cb1 \
+\cb3 EOF}
